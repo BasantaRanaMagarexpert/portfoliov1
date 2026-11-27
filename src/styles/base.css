@@ -1,0 +1,62 @@
+/* Design tokens, reset and global typography */
+:root {
+  --bg: #07080c;
+  --bg2: #101117;
+  --pn: #0d0e13eb;
+  --tx: #ece7dc;
+  --mt: #8d8a82;
+  --ac: #d6b36a;
+  --ac2: #a8864a;
+  --ok: #8fcf9f;
+  --gn: #34d399;
+  --wr: #d6b36a;
+  --er: #e07a70;
+  --ln: #2b2a2f;
+  --sh: 0 0 16px #d6b36a33;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 40%, var(--bg2), var(--bg));
+  color: var(--tx);
+  font:
+    14px/1.5 system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  overflow: hidden;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+}
+a {
+  color: var(--ac);
+}
+body {
+  font-family:
+    'Space Grotesk',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}

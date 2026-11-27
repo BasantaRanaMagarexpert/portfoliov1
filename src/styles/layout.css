@@ -1,0 +1,104 @@
+/* App shell: top bar, stage, toast */
+.os {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--pn);
+  border-bottom: 1px solid var(--ln);
+  flex-wrap: wrap;
+}
+.bar b {
+  letter-spacing: 0.16em;
+  color: var(--ac);
+}
+.main {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  min-height: 0;
+}
+.stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+}
+.stage {
+  background: radial-gradient(ellipse at 50% 30%, #14141a, #050507 70%);
+}
+.sc,
+.cv {
+  position: absolute;
+  inset: 0;
+}
+.cv canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.toast {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  background: var(--bg);
+  border: 1px solid var(--ok);
+  color: var(--ok);
+  padding: 8px 14px;
+  border-radius: 8px;
+  font:
+    12px ui-monospace,
+    monospace;
+  box-shadow: 0 0 16px var(--ok);
+  z-index: 7;
+  max-width: 94%;
+  text-align: center;
+}
+.bar {
+  background: linear-gradient(90deg, #0a0a0ef2, #17151ce6);
+}
+.bar b {
+  background: linear-gradient(90deg, #d6b36a, #6ee7a8, #f0dba8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: 16px;
+}
+.stage {
+  background:
+    radial-gradient(circle at 18% 22%, #3a2f1a55, transparent 45%),
+    radial-gradient(circle at 85% 78%, #0e3b2d70, transparent 48%),
+    radial-gradient(ellipse at 50% 30%, #14141a, #050507 72%);
+}
+.stage:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px);
+  box-shadow: inset 0 0 140px #000d;
+}
+.stage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    380px circle at var(--gx, 50%) var(--gy, 42%),
+    #d6b36a1f,
+    transparent 62%
+  );
+}
+@media (max-width: 720px) {
+  .main {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+}

@@ -1,0 +1,62 @@
+/* Boot screen */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #050507;
+  display: grid;
+  place-items: center;
+  color: #cfc7b4;
+  font:
+    13px/1.9 ui-monospace,
+    Menlo,
+    monospace;
+  transition:
+    opacity 0.6s,
+    visibility 0s 0.6s;
+}
+.boot.off {
+  opacity: 0;
+  visibility: hidden;
+}
+.boot b {
+  display: block;
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  background: linear-gradient(90deg, #d6b36a, #6ee7a8, #f0dba8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+}
+.boot .bl {
+  opacity: 0;
+  animation: on 0.3s forwards;
+  animation-delay: var(--d);
+}
+@keyframes on {
+  to {
+    opacity: 1;
+  }
+}
+.pb {
+  height: 3px;
+  background: #2b2a2f;
+  margin-top: 14px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.pb i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #d6b36a, #34d399);
+  animation: bar 2.2s ease-out forwards;
+}
+@keyframes bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}

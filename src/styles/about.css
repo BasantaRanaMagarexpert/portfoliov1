@@ -1,0 +1,317 @@
+/* About window */
+.stk {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding-left: 46px;
+}
+.stk:before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(var(--c), var(--gn), var(--c));
+  opacity: 0.55;
+}
+.stk:after {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 14px 4px var(--c);
+  animation: fall 3.4s ease-in-out infinite alternate;
+}
+.ly {
+  position: relative;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 12px 14px 12px 70px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 11%, var(--bg2)), var(--bg2) 70%);
+  animation: pop 0.5s backwards;
+  animation-delay: var(--d, 0s);
+}
+.ly .nd {
+  position: absolute;
+  left: -37px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  background: var(--bg);
+  transition: 0.3s;
+}
+.ly:hover .nd {
+  background: var(--c);
+  box-shadow: 0 0 14px var(--c);
+}
+.ly .no {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font:
+    700 38px 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--c);
+  transition: 0.35s;
+}
+.ly:hover .no {
+  color: var(--c);
+  transform: translateY(-50%) scale(1.18) rotate(-7deg);
+}
+.ly small {
+  display: block;
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.2em;
+}
+.ly b {
+  font-size: 1.05rem;
+}
+.abh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.abh .bt {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+.ly {
+  padding: 0;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+.ly.on {
+  border-color: color-mix(in srgb, var(--c) 60%, var(--ln));
+  box-shadow:
+    0 10px 30px #0008,
+    0 0 22px color-mix(in srgb, var(--c) 14%, transparent);
+}
+.ly .nd,
+.ly .no {
+  top: 31px;
+}
+.lyh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 10px 16px 10px 70px;
+  background: none;
+  border: 0;
+  border-radius: 12px;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.lyh b {
+  display: block;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+.lyh:hover b {
+  color: var(--c);
+}
+.chv {
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0 auto;
+  border-right: 2px solid var(--c);
+  border-bottom: 2px solid var(--c);
+  transform: rotate(45deg);
+  transition:
+    transform 0.4s,
+    margin 0.4s;
+  flex: none;
+}
+.ly.on .chv {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+.lyb {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ly.on .lyb {
+  grid-template-rows: 1fr;
+}
+.lyb > div {
+  overflow: hidden;
+  min-height: 0;
+  visibility: hidden;
+  transition: visibility 0s 0.5s;
+}
+.ly.on .lyb > div {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.lyc {
+  padding: 0 18px 16px 70px;
+}
+.lyc h4 {
+  margin: 0 0 6px;
+  font:
+    600 1.4rem/1.2 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: #fff;
+}
+.lyc p {
+  margin: 0.6em 0;
+  line-height: 1.65;
+  color: #d9d3c4;
+  font-size: 13.5px;
+}
+.lead2 {
+  color: #fff;
+  font-size: 1.02rem;
+}
+.pq {
+  margin: 12px 0 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--c);
+  border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--c) 14%, transparent), transparent);
+  font:
+    600 1.15rem/1.4 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: #fff;
+}
+.eg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 10px 0 2px;
+}
+.es {
+  position: relative;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 12px 12px 4px;
+  background: var(--bg2);
+}
+.es small {
+  text-transform: uppercase;
+  color: var(--c);
+  padding-right: 34px;
+}
+.es b {
+  display: block;
+  margin: 4px 0 2px;
+  font-size: 1rem;
+}
+.es p {
+  font-size: 12.5px;
+  color: var(--mt);
+}
+.es:not(:last-child):after {
+  content: '→';
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  margin-top: -9px;
+  color: var(--c);
+  font-size: 14px;
+  z-index: 1;
+}
+.es.now {
+  border-color: var(--c);
+  animation: nowp 2.4s ease-in-out infinite;
+}
+@keyframes nowp {
+  50% {
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+}
+.es .nw {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font:
+    700 9px ui-monospace,
+    monospace;
+  letter-spacing: 0.16em;
+  color: #000;
+  background: var(--gn);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.lp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.lp i {
+  font-style: normal;
+  color: var(--c);
+}
+.lp .st {
+  border: 1px solid var(--ln);
+  border-radius: 999px;
+  padding: 4px 14px;
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  color: var(--mt);
+  animation: lit 4.8s infinite;
+  animation-delay: calc(var(--k) * 1.2s);
+}
+@keyframes lit {
+  0%,
+  22%,
+  100% {
+    border-color: var(--ln);
+    color: var(--mt);
+    box-shadow: none;
+  }
+  4%,
+  18% {
+    border-color: var(--gn);
+    color: #fff;
+    box-shadow: 0 0 14px color-mix(in srgb, var(--gn) 55%, transparent);
+  }
+}
+@media (max-width: 720px) {
+  .eg {
+    grid-template-columns: 1fr;
+  }
+  .stk {
+    padding-left: 40px;
+  }
+  .ly .nd {
+    left: -32px;
+  }
+  .lyh {
+    padding-left: 62px;
+  }
+  .lyc {
+    padding-left: 62px;
+  }
+  .es:not(:last-child):after {
+    display: none;
+  }
+}

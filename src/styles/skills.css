@@ -1,0 +1,142 @@
+/* Skills window */
+.pp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: linear-gradient(#0a0a0f, #15151b);
+  margin-bottom: 12px;
+}
+.pp i {
+  width: 24px;
+  height: 18px;
+  border-radius: 3px;
+  border: 1px solid #3a3a42;
+  background: #050507;
+  position: relative;
+  transition: 0.3s;
+}
+.pp i:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+  animation: bl 2s infinite;
+  animation-delay: var(--j, 0s);
+}
+.pp i.hot {
+  border-color: var(--c);
+  box-shadow:
+    0 0 14px var(--c),
+    inset 0 0 8px var(--c);
+  transform: translateY(-3px) scale(1.12);
+}
+.pp i.hot:after {
+  background: #fff;
+  box-shadow: 0 0 10px #fff;
+}
+.pp i.dim {
+  opacity: 0.25;
+}
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tabs .bt {
+  font:
+    600 11px ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+}
+.tabs .bt[aria-pressed='true'] {
+  color: var(--c);
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent);
+}
+.sk {
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg2);
+  overflow: hidden;
+  animation: pop 0.45s backwards;
+  animation-delay: var(--d, 0s);
+}
+.sk .ic {
+  width: 36px;
+  height: 36px;
+  color: var(--c);
+  display: block;
+  margin-bottom: 8px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sk:hover .ic {
+  transform: rotateY(360deg) scale(1.12);
+}
+.sk b {
+  display: block;
+}
+.sk small {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--mt);
+}
+.sk .scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--c), transparent);
+  opacity: 0;
+}
+.sk:hover .scan {
+  opacity: 1;
+  animation: scn 1.3s linear infinite;
+}
+@keyframes scn {
+  to {
+    top: 100%;
+  }
+}
+.sg {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+  margin-top: 10px;
+}
+.sg i {
+  width: 5px;
+  height: 25%;
+  background: var(--gn);
+  opacity: 0.35;
+  border-radius: 1px;
+  transition: 0.3s;
+}
+.sk:hover .sg i {
+  opacity: 1;
+  animation: sgb 0.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--k) * -0.17s);
+}
+@keyframes sgb {
+  from {
+    height: 20%;
+  }
+  to {
+    height: 100%;
+  }
+}

@@ -1,0 +1,306 @@
+/* Home window */
+.hm {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.hm .full {
+  grid-column: 1/-1;
+}
+.term {
+  background: #050507d9;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  overflow: hidden;
+  font:
+    12.5px/1.75 ui-monospace,
+    Menlo,
+    monospace;
+  position: relative;
+}
+.term .th {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--ln);
+  background: #ffffff08;
+  color: var(--mt);
+  font-size: 11px;
+}
+.term .th i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #3a3a42;
+}
+.term .th i:first-child {
+  background: var(--c);
+}
+.term .tx {
+  padding: 12px 14px;
+  min-height: 164px;
+  color: #cfc7b4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.term .pr {
+  color: var(--c);
+}
+.term:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -50px;
+  height: 50px;
+  background: linear-gradient(#0000, color-mix(in srgb, var(--c) 14%, transparent), #0000);
+  animation: scan 4.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  to {
+    transform: translateY(300px);
+  }
+}
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 15px;
+  background: var(--c);
+  vertical-align: -2px;
+  margin-left: 2px;
+  animation: bl 1s steps(2) infinite;
+}
+.hm .lead {
+  margin: 12px 2px 0;
+}
+.idc {
+  border: 1px solid color-mix(in srgb, var(--c) 70%, #000);
+  border-radius: 16px;
+  padding: 16px;
+  background: linear-gradient(140deg, #1b1812, #0b0b10 62%);
+  overflow: hidden;
+  box-shadow: 0 18px 44px #000a;
+}
+.idc:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    color-mix(in srgb, var(--c) 32%, transparent) 46%,
+    #ffffff26 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: var(--mx, 100%) 0;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+}
+.idh {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.av {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  position: relative;
+  display: grid;
+  place-items: center;
+  font:
+    600 24px 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: #fff;
+  flex: none;
+  letter-spacing: 0.04em;
+}
+.av:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--c),
+    transparent 40%,
+    var(--gn),
+    transparent 78%,
+    var(--c)
+  );
+  animation: spin 4s linear infinite;
+  -webkit-mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, #0000 calc(100% - 3px), #000 calc(100% - 3px));
+}
+.idn {
+  font:
+    600 1.3rem/1.15 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: #fff;
+  display: block;
+}
+.sts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+.stt {
+  text-align: center;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  padding: 8px 4px;
+  background: #ffffff06;
+  transform: translateZ(18px);
+}
+.stt b {
+  display: block;
+  font:
+    600 1.7rem/1 'Cormorant Garamond',
+    Georgia,
+    serif;
+  color: var(--c);
+}
+.stt small {
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--mt);
+}
+.idf {
+  font:
+    11px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--mt);
+}
+.qc {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.qb {
+  position: relative;
+  text-align: left;
+  border: 1px solid var(--ln);
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+  font:
+    600 11px ui-monospace,
+    Menlo,
+    monospace;
+  letter-spacing: 0.1em;
+  animation: pop 0.45s backwards;
+  animation-delay: var(--d, 0s);
+}
+.qb small {
+  display: block;
+  color: var(--mt);
+  font:
+    10px ui-monospace,
+    monospace;
+  letter-spacing: 0.1em;
+  margin-bottom: 2px;
+}
+.qb:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    color-mix(in srgb, var(--c) 34%, transparent),
+    transparent 70%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.6s;
+}
+.qb:hover:after {
+  transform: translateX(130%);
+}
+.qb:hover {
+  border-color: var(--c);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--c) 26%, transparent);
+}
+.qb i {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  font-style: normal;
+  opacity: 0;
+  transform: translate(-10px, -50%);
+  transition: 0.25s;
+  color: var(--c);
+}
+.qb:hover i {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+.bg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.bd {
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  padding: 14px 15px 16px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 9%, var(--bg2)), var(--bg2) 62%);
+  overflow: hidden;
+  animation: pop 0.5s backwards;
+  animation-delay: var(--d, 0s);
+}
+.bd small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font:
+    600 10px ui-monospace,
+    monospace;
+  letter-spacing: 0.18em;
+  color: var(--c);
+  margin-bottom: 9px;
+}
+.bd small:after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c), transparent);
+  opacity: 0.5;
+}
+.bd p {
+  margin: 0;
+  line-height: 1.65;
+  color: #d9d3c4;
+  font-size: 13.5px;
+}
+.bd:hover .kw {
+  background: linear-gradient(
+    color-mix(in srgb, var(--gn) 32%, transparent),
+    color-mix(in srgb, var(--gn) 32%, transparent)
+  );
+}
+@media (max-width: 720px) {
+  .hm,
+  .bg {
+    grid-template-columns: 1fr;
+  }
+}

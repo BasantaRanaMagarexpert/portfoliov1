@@ -1,0 +1,13 @@
+/* Reduced motion: respect the visitor's OS setting */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .amb {
+    display: none;
+  }
+  .fx {
+    transform: none !important;
+  }
+}

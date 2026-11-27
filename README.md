@@ -3,7 +3,7 @@
 An interactive, network-themed portfolio. Visitors fly around a 3D network (built with
 three.js), click a device to send a packet to it, and a window opens with that section.
 
-
+Live site: **https://basantaranamagar.com.np**
 
 ## Tech stack
 
